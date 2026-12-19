@@ -6,6 +6,7 @@ set -euo pipefail
 
 install-php-extensions \
     gd \
+    pcntl \
     zip
 
 # CI-friendly CLI defaults: no memory cap (phpunit/static analysis), UTC timezone.
