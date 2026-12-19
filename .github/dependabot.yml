@@ -1,0 +1,16 @@
+version: 2
+updates:
+  # Bumps the literal FROM lines in the Dockerfile (inbound-agent, composer, php-extension-installer).
+  # PHP / Node versions are in the workflow matrix and kustomize is an ARG: bump those by hand.
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: [ "*" ]
